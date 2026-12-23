@@ -1,0 +1,39 @@
+
+backend:
+  name: github
+  repo: phuongdoanthithu28-crypto/ms-market-uptrend
+  branch: main
+  open_authoring: true
+
+publish_mode: editorial_workflow
+
+media_folder: "uploads"
+public_folder: "/uploads"
+
+locale: "vi"
+
+collections:
+  - name: "news"
+    label: "Tin tức thị trường"
+    folder: "content/news"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - label: "Tiêu đề bài viết"
+        name: "title"
+        widget: "string"
+
+      - label: "Ngày đăng"
+        name: "date"
+        widget: "datetime"
+
+      - label: "Ảnh đại diện"
+        name: "thumbnail"
+        widget: "image"
+        required: false
+
+      - label: "Nội dung bài viết"
+        name: "body"
+        widget: "markdown"
