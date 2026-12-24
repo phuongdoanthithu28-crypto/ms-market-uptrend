@@ -15,44 +15,118 @@ collections:
     label: "Tin tức và hoạt động"
     folder: "content/news"
     create: true
+    extension: "yml"
+    format: "yaml"
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     fields:
       - { label: "Tiêu đề", name: "title", widget: "string" }
       - { label: "Ngày đăng", name: "date", widget: "datetime" }
-      - { label: "Ảnh đại diện", name: "image", widget: "image", required: false }
-      - { label: "Mô tả ngắn", name: "description", widget: "text", required: false }
-      - { label: "Nội dung", name: "body", widget: "markdown" }
+      - { label: "Phân loại", name: "category", widget: "string" }
+      - { label: "Mô tả ngắn", name: "description", widget: "text" }
+      - label: "Nội dung chi tiết"
+        name: "paragraphs"
+        widget: "list"
+        field: { label: "Đoạn nội dung", name: "paragraph", widget: "text" }
+        required: false
+      - label: "Danh sách thông tin"
+        name: "bullet_points"
+        widget: "list"
+        field: { label: "Thông tin", name: "item", widget: "string" }
+        required: false
+      - label: "Hình ảnh"
+        name: "media"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Ảnh", name: "image", widget: "image" }
+          - { label: "Chú thích ảnh", name: "caption", widget: "string" }
+      - { label: "Video", name: "video", widget: "file", required: false }
 
   - name: "events"
     label: "Sự kiện"
     folder: "content/events"
     create: true
+    extension: "yml"
+    format: "yaml"
     slug: "{{slug}}"
     fields:
       - { label: "Tên sự kiện", name: "title", widget: "string" }
-      - { label: "Thời gian", name: "date", widget: "datetime" }
+      - { label: "Ngày và thời gian", name: "date", widget: "datetime" }
+      - { label: "Phân loại", name: "category", widget: "string" }
       - { label: "Địa điểm", name: "location", widget: "string", required: false }
-      - { label: "Poster", name: "image", widget: "image", required: false }
-      - { label: "Mô tả", name: "description", widget: "text" }
-      - { label: "Nội dung chi tiết", name: "body", widget: "markdown" }
+      - { label: "Mô tả ngắn", name: "description", widget: "text" }
+      - label: "Nội dung chi tiết"
+        name: "paragraphs"
+        widget: "list"
+        field: { label: "Đoạn nội dung", name: "paragraph", widget: "text" }
+        required: false
+      - label: "Thông tin bổ sung"
+        name: "bullet_points"
+        widget: "list"
+        field: { label: "Thông tin", name: "item", widget: "string" }
+        required: false
+      - label: "Hình ảnh sự kiện"
+        name: "media"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Ảnh", name: "image", widget: "image" }
+          - { label: "Chú thích ảnh", name: "caption", widget: "string" }
+      - { label: "Video sự kiện", name: "video", widget: "file", required: false }
 
   - name: "training"
     label: "Đào tạo và Học viện"
     folder: "content/training"
     create: true
+    extension: "yml"
+    format: "yaml"
     slug: "{{slug}}"
     fields:
       - { label: "Tên chương trình", name: "title", widget: "string" }
-      - { label: "Ảnh chương trình", name: "image", widget: "image", required: false }
-      - { label: "Mô tả", name: "description", widget: "text" }
-      - { label: "Nội dung", name: "body", widget: "markdown" }
+      - { label: "Ngày tổ chức", name: "date", widget: "datetime" }
+      - { label: "Loại chương trình", name: "category", widget: "string" }
+      - { label: "Địa điểm", name: "location", widget: "string", required: false }
+      - { label: "Mô tả ngắn", name: "description", widget: "text" }
+      - label: "Nội dung chi tiết"
+        name: "paragraphs"
+        widget: "list"
+        field: { label: "Đoạn nội dung", name: "paragraph", widget: "text" }
+        required: false
+      - label: "Giảng viên và thông tin"
+        name: "bullet_points"
+        widget: "list"
+        field: { label: "Thông tin", name: "item", widget: "string" }
+        required: false
+      - label: "Hình ảnh chương trình"
+        name: "media"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Ảnh", name: "image", widget: "image" }
+          - { label: "Chú thích ảnh", name: "caption", widget: "string" }
+      - { label: "Video chương trình", name: "video", widget: "file", required: false }
 
   - name: "partners"
     label: "Đối tác"
     folder: "content/partners"
     create: true
+    extension: "yml"
+    format: "yaml"
     slug: "{{slug}}"
     fields:
       - { label: "Tên đối tác", name: "title", widget: "string" }
-      - { label: "Logo", name: "image", widget: "image", required: false }
-      - { label: "Giới thiệu", name: "description", widget: "text", required: false }
+      - { label: "Tên pháp lý", name: "legal_name", widget: "string", required: false }
+      - { label: "Lĩnh vực hợp tác", name: "category", widget: "string" }
+      - { label: "Giới thiệu", name: "description", widget: "text" }
+      - label: "Thông tin chi tiết"
+        name: "paragraphs"
+        widget: "list"
+        field: { label: "Đoạn giới thiệu", name: "paragraph", widget: "text" }
+        required: false
+      - label: "Hình ảnh và logo"
+        name: "media"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Ảnh hoặc logo", name: "image", widget: "image" }
+          - { label: "Chú thích", name: "caption", widget: "string" }
