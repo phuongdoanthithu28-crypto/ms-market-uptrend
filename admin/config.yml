@@ -10,9 +10,6 @@ display_url: https://ms-market-uptrend.vercel.app
 media_folder: "uploads"
 public_folder: "/uploads"
 
-media_library:
-  name: default
-
 collections:
   - name: "news"
     label: "Tin tức và hoạt động"
