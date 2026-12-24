@@ -1,4 +1,61 @@
+
 backend:
   name: turbo-github
   turbo_site_id: 4efa14e4-ad9f-4d36-bbac-71d3ee9d63ea
   branch: main
+
+site_url: https://ms-market-uptrend.vercel.app
+display_url: https://ms-market-uptrend.vercel.app
+
+media_folder: "uploads"
+public_folder: "/uploads"
+
+media_library:
+  name: default
+
+collections:
+  - name: "news"
+    label: "Tin tức và hoạt động"
+    folder: "content/news"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Tiêu đề", name: "title", widget: "string" }
+      - { label: "Ngày đăng", name: "date", widget: "datetime" }
+      - { label: "Ảnh đại diện", name: "image", widget: "image", required: false }
+      - { label: "Mô tả ngắn", name: "description", widget: "text", required: false }
+      - { label: "Nội dung", name: "body", widget: "markdown" }
+
+  - name: "events"
+    label: "Sự kiện"
+    folder: "content/events"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Tên sự kiện", name: "title", widget: "string" }
+      - { label: "Thời gian", name: "date", widget: "datetime" }
+      - { label: "Địa điểm", name: "location", widget: "string", required: false }
+      - { label: "Poster", name: "image", widget: "image", required: false }
+      - { label: "Mô tả", name: "description", widget: "text" }
+      - { label: "Nội dung chi tiết", name: "body", widget: "markdown" }
+
+  - name: "training"
+    label: "Đào tạo và Học viện"
+    folder: "content/training"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Tên chương trình", name: "title", widget: "string" }
+      - { label: "Ảnh chương trình", name: "image", widget: "image", required: false }
+      - { label: "Mô tả", name: "description", widget: "text" }
+      - { label: "Nội dung", name: "body", widget: "markdown" }
+
+  - name: "partners"
+    label: "Đối tác"
+    folder: "content/partners"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Tên đối tác", name: "title", widget: "string" }
+      - { label: "Logo", name: "image", widget: "image", required: false }
+      - { label: "Giới thiệu", name: "description", widget: "text", required: false }
