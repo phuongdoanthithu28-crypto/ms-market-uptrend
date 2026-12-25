@@ -15,44 +15,115 @@ collections:
     label: "Tin tức và hoạt động"
     folder: "content/news"
     create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "yml"
+    format: "yaml"
+    slug: "{{slug}}"
     fields:
-      - { label: "Tiêu đề", name: "title", widget: "string" }
-      - { label: "Ngày đăng", name: "date", widget: "datetime" }
-      - { label: "Ảnh đại diện", name: "image", widget: "image", required: false }
-      - { label: "Mô tả ngắn", name: "description", widget: "text", required: false }
-      - { label: "Nội dung", name: "body", widget: "markdown" }
+      - { label: "Mã sắp xếp", name: "k", widget: "number", value_type: "int", required: false }
+      - { label: "Ngày hiển thị", name: "w", widget: "string" }
+      - { label: "Phân loại", name: "tg", widget: "string" }
+      - { label: "Tiêu đề", name: "t", widget: "string" }
+      - { label: "Mô tả ngắn", name: "x", widget: "text" }
+      - label: "Các đoạn nội dung"
+        name: "ps"
+        widget: "list"
+        field: { label: "Đoạn văn", name: "paragraph", widget: "text" }
+        required: false
+      - label: "Danh sách thông tin"
+        name: "ul"
+        widget: "list"
+        field: { label: "Thông tin", name: "item", widget: "string" }
+        required: false
+      - label: "Hình ảnh"
+        name: "m"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Mã ảnh cũ", name: "key", widget: "string", required: false }
+          - { label: "Ảnh tải lên mới", name: "src", widget: "image", required: false }
+          - { label: "Chú thích", name: "caption", widget: "string" }
+          - { label: "Kiểu ảnh", name: "class", widget: "string", required: false }
+      - { label: "Ảnh dọc", name: "tall", widget: "boolean", default: false, required: false }
+      - { label: "Ưu tiên ảnh", name: "pr", widget: "boolean", default: false, required: false }
 
   - name: "events"
     label: "Sự kiện"
     folder: "content/events"
     create: true
+    extension: "yml"
+    format: "yaml"
     slug: "{{slug}}"
     fields:
-      - { label: "Tên sự kiện", name: "title", widget: "string" }
-      - { label: "Thời gian", name: "date", widget: "datetime" }
-      - { label: "Địa điểm", name: "location", widget: "string", required: false }
-      - { label: "Poster", name: "image", widget: "image", required: false }
-      - { label: "Mô tả", name: "description", widget: "text" }
-      - { label: "Nội dung chi tiết", name: "body", widget: "markdown" }
+      - { label: "Mã sắp xếp", name: "k", widget: "number", value_type: "int", required: false }
+      - { label: "Ngày hiển thị", name: "w", widget: "string" }
+      - { label: "Phân loại", name: "tg", widget: "string" }
+      - { label: "Tiêu đề", name: "t", widget: "string" }
+      - { label: "Mô tả ngắn", name: "x", widget: "text" }
+      - { label: "Có video", name: "v", widget: "boolean", default: false, required: false }
+      - label: "Hình ảnh"
+        name: "m"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Mã ảnh cũ", name: "key", widget: "string", required: false }
+          - { label: "Ảnh tải lên mới", name: "src", widget: "image", required: false }
+          - { label: "Chú thích", name: "caption", widget: "string" }
+          - { label: "Kiểu ảnh", name: "class", widget: "string", required: false }
 
   - name: "training"
     label: "Đào tạo và Học viện"
     folder: "content/training"
     create: true
+    extension: "yml"
+    format: "yaml"
     slug: "{{slug}}"
     fields:
-      - { label: "Tên chương trình", name: "title", widget: "string" }
-      - { label: "Ảnh chương trình", name: "image", widget: "image", required: false }
-      - { label: "Mô tả", name: "description", widget: "text" }
-      - { label: "Nội dung", name: "body", widget: "markdown" }
+      - { label: "Mã sắp xếp", name: "k", widget: "number", value_type: "int", required: false }
+      - { label: "Ngày hiển thị", name: "w", widget: "string" }
+      - { label: "Phân loại", name: "tg", widget: "select", options: ["Workshop", "Đào tạo"], default: "Đào tạo" }
+      - { label: "Tiêu đề", name: "t", widget: "string" }
+      - label: "Các đoạn nội dung"
+        name: "ps"
+        widget: "list"
+        field: { label: "Đoạn văn", name: "paragraph", widget: "text" }
+        required: false
+      - label: "Danh sách thông tin"
+        name: "ul"
+        widget: "list"
+        field: { label: "Thông tin", name: "item", widget: "string" }
+        required: false
+      - label: "Hình ảnh"
+        name: "m"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Mã ảnh cũ", name: "key", widget: "string", required: false }
+          - { label: "Ảnh tải lên mới", name: "src", widget: "image", required: false }
+          - { label: "Chú thích", name: "caption", widget: "string" }
+          - { label: "Kiểu ảnh", name: "class", widget: "string", required: false }
+      - { label: "Ảnh dọc", name: "tall", widget: "boolean", default: false, required: false }
+      - { label: "Ưu tiên ảnh", name: "pr", widget: "boolean", default: false, required: false }
 
   - name: "partners"
     label: "Đối tác"
     folder: "content/partners"
     create: true
+    extension: "yml"
+    format: "yaml"
     slug: "{{slug}}"
     fields:
-      - { label: "Tên đối tác", name: "title", widget: "string" }
-      - { label: "Logo", name: "image", widget: "image", required: false }
-      - { label: "Giới thiệu", name: "description", widget: "text", required: false }
+      - { label: "Tên đối tác", name: "t", widget: "string" }
+      - { label: "Tên pháp lý", name: "h", widget: "string" }
+      - label: "Các đoạn giới thiệu"
+        name: "ps"
+        widget: "list"
+        field: { label: "Đoạn văn", name: "paragraph", widget: "text" }
+      - label: "Hình ảnh"
+        name: "m"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Mã ảnh cũ", name: "key", widget: "string", required: false }
+          - { label: "Ảnh tải lên mới", name: "src", widget: "image", required: false }
+          - { label: "Chú thích", name: "caption", widget: "string" }
+          - { label: "Kiểu ảnh", name: "class", widget: "string", required: false }
