@@ -370,4 +370,55 @@ document.addEventListener('scroll',e=>{const k=e.target;if(k.classList&&k.classL
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{document.querySelectorAll('.sl').forEach(s=>{if(s.matches(':hover')||document.hidden)return;const k=s.querySelector('.trk'),end=k.scrollLeft+k.clientWidth>=k.scrollWidth-4;k.scrollTo({left:end?0:k.scrollLeft+k.clientWidth,behavior:'smooth'})})},5000);
 document.querySelectorAll('img[data-logo]').forEach(i=>i.src=document.querySelector('.logo img').src);
 document.addEventListener('click',e=>{if(e.target.closest('nav .mega a, nav a.nl'))$('#nav').classList.remove('show')});
-</script></body></html>
+
+</script>
+
+<script src="/cms-loader.js"></script>
+
+<script>
+window.MMUCMSReady.then(function(data) {
+  if (!data) {
+    console.error("MMU CMS chưa tải được dữ liệu.");
+    return;
+  }
+
+  function updateCollection(target, incoming) {
+    // Nếu CMS chưa có bài viết thì giữ nguyên dữ liệu cũ.
+    if (!Array.isArray(incoming) || incoming.length === 0) {
+      return;
+    }
+
+    // Đăng ký đường dẫn ảnh mới để website hiển thị được.
+    incoming.forEach(function(item) {
+      (item.m || []).forEach(function(photo) {
+        if (
+          photo &&
+          photo[0] &&
+          !Object.prototype.hasOwnProperty.call(IM, photo[0])
+        ) {
+          IM[photo[0]] = photo[0];
+        }
+      });
+    });
+
+    // Cập nhật dữ liệu nhưng giữ nguyên mảng gốc.
+    target.splice(0, target.length, ...incoming);
+  }
+
+  updateCollection(ACT, data.ACT);
+  updateCollection(EVT, data.EVT);
+  updateCollection(WS, data.WS);
+  updateCollection(TR, data.TR);
+  updateCollection(PARTNERS, data.PARTNERS);
+
+  // Tải lại trang nội dung hiện tại nếu đang mở một chuyên mục.
+  if (location.hash) {
+    route();
+  }
+
+  console.info("MMU CMS đã kết nối thành công.");
+});
+</script>
+
+</body>
+</html>
