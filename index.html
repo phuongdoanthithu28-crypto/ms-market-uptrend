@@ -370,11 +370,7 @@ document.addEventListener('scroll',e=>{const k=e.target;if(k.classList&&k.classL
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{document.querySelectorAll('.sl').forEach(s=>{if(s.matches(':hover')||document.hidden)return;const k=s.querySelector('.trk'),end=k.scrollLeft+k.clientWidth>=k.scrollWidth-4;k.scrollTo({left:end?0:k.scrollLeft+k.clientWidth,behavior:'smooth'})})},5000);
 document.querySelectorAll('img[data-logo]').forEach(i=>i.src=document.querySelector('.logo img').src);
 document.addEventListener('click',e=>{if(e.target.closest('nav .mega a, nav a.nl'))$('#nav').classList.remove('show')});
-
 </script>
-
-<script src="/cms-loader.js"></script>
-
 <script>
 window.MMUCMSReady.then(function(data) {
   if (!data) {
