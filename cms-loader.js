@@ -1,8 +1,9 @@
 
 /*
- * MMU CMS LOADER
- * Đọc nội dung từ GitHub CMS và chuyển về cấu trúc dữ liệu cũ.
- * Không tự ý thay đổi HTML, CSS hoặc giao diện website.
+ * MMU CMS LOADER - VERSION 2
+ * Đọc dữ liệu từ Decap CMS trên GitHub.
+ * Giữ cấu trúc dữ liệu cũ của website MMU.
+ * Không chỉnh sửa HTML, CSS hoặc giao diện.
  */
 
 (function () {
@@ -18,9 +19,11 @@
     partners: "content/partners"
   };
 
-  // Nạp thư viện đọc YAML.
+  // Tải thư viện YAML.
   function loadYamlLibrary() {
-    if (window.jsyaml) return Promise.resolve(window.jsyaml);
+    if (window.jsyaml) {
+      return Promise.resolve(window.jsyaml);
+    }
 
     return new Promise((resolve, reject) => {
       const script = document.createElement("script");
@@ -37,14 +40,14 @@
       };
 
       script.onerror = () => {
-        reject(new Error("Không thể tải thư viện YAML."));
+        reject(new Error("Lỗi tải thư viện YAML."));
       };
 
       document.head.appendChild(script);
     });
   }
 
-  // Đọc tất cả file YAML trong một thư mục.
+  // Đọc dữ liệu từ một thư mục CMS.
   async function readFolder(folder, yaml) {
     const api =
       `https://api.github.com/repos/${REPOSITORY}/contents/` +
@@ -59,11 +62,15 @@
 
     if (!response.ok) {
       throw new Error(
-        `Không đọc được thư mục ${folder}: HTTP ${response.status}`
+        `Không đọc được ${folder}: HTTP ${response.status}`
       );
     }
 
     const files = await response.json();
+
+    if (!Array.isArray(files)) {
+      throw new Error(`Dữ liệu thư mục ${folder} không hợp lệ.`);
+    }
 
     const yamlFiles = files.filter(file =>
       file.type === "file" &&
@@ -77,13 +84,14 @@
         });
 
         if (!result.ok) {
-          throw new Error(`Không đọc được file ${file.name}`);
+          throw new Error(`Không đọc được ${file.name}`);
         }
 
         const source = await result.text();
         const data = yaml.load(source);
 
-        if (!data || typeof data !== "object") {
+        if (!data || typeof data !== "object" ||
+            Array.isArray(data)) {
           return null;
         }
 
@@ -94,7 +102,7 @@
     return entries.filter(Boolean);
   }
 
-  // Chuyển hình ảnh CMS thành cấu trúc mảng ảnh cũ.
+  // Chuyển đổi hình ảnh.
   function convertMedia(media) {
     if (!Array.isArray(media)) return [];
 
@@ -102,6 +110,12 @@
       .map(item => {
         if (!item) return null;
 
+        // Giữ nguyên nếu dữ liệu đã ở dạng mảng cũ.
+        if (Array.isArray(item)) {
+          return item;
+        }
+
+        // Ưu tiên ảnh mới, nếu không có thì dùng mã ảnh cũ.
         const source = item.src || item.key;
 
         if (!source) return null;
@@ -115,7 +129,7 @@
       .filter(Boolean);
   }
 
-  // Chuyển tin tức về cấu trúc ACT cũ.
+  // Chuyển tin tức.
   function convertNews(item) {
     return {
       k: Number(item.k) || 0,
@@ -131,7 +145,7 @@
     };
   }
 
-  // Chuyển sự kiện về cấu trúc EVT cũ.
+  // Chuyển sự kiện.
   function convertEvent(item) {
     return {
       k: Number(item.k) || 0,
@@ -144,7 +158,7 @@
     };
   }
 
-  // Chuyển dữ liệu đào tạo và workshop.
+  // Chuyển đào tạo và workshop.
   function convertTraining(item) {
     return {
       k: Number(item.k) || 0,
@@ -159,7 +173,7 @@
     };
   }
 
-  // Chuyển đối tác về cấu trúc PARTNERS cũ.
+  // Chuyển đối tác.
   function convertPartner(item) {
     return {
       t: item.t || "",
@@ -169,7 +183,7 @@
     };
   }
 
-  // Tải và chuyển đổi toàn bộ dữ liệu CMS.
+  // Tải toàn bộ dữ liệu.
   async function loadAll() {
     const yaml = await loadYamlLibrary();
 
@@ -198,12 +212,12 @@
     };
   }
 
-  // Công bố dữ liệu để bước kết nối trong index.html sử dụng.
+  // Công bố dữ liệu cho website sử dụng.
   window.MMUCMSReady = loadAll()
     .then(data => {
       window.MMUCMSData = data;
 
-      console.info("MMU CMS: Đã tải dữ liệu thành công.", {
+      console.info("MMU CMS: Tải dữ liệu thành công.", {
         news: data.ACT.length,
         events: data.EVT.length,
         workshops: data.WS.length,
